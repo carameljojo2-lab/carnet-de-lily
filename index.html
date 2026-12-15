@@ -15,11 +15,15 @@
     .eyebrow{margin-bottom:12px;color:var(--soft);font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
     h1{margin:0 0 20px;font-size:clamp(36px,8vw,52px);line-height:1.04;font-style:italic}
     .flower-art{display:block;width:min(180px,55%);height:auto;margin:0 auto 12px}
+    .section-title{margin:0 0 8px;font:700 12px system-ui,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+    .site-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:390px;margin:0 auto 20px}
+    .site-nav a{padding:10px 8px;border:1px solid #d3b4eb;border-radius:12px;background:white;color:var(--ink);font:700 13px system-ui,sans-serif;text-decoration:none}
+    .site-nav a:hover,.site-nav a[aria-current=page]{border-color:var(--ember);background:#fff8ee}
     blockquote{max-width:420px;margin:0 auto 26px;font-size:17px;font-style:italic;line-height:1.6}
     cite{display:block;margin-top:8px;color:var(--soft);font-size:12px}
     .entry{max-width:400px;margin:auto;padding:20px 14px;border:1px solid #d7c0ef;border-radius:16px;background:#f4ebfc}
-    .entry button{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1px solid #d3b4eb;border-radius:999px;background:white;color:var(--ink);font:700 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 12px #2c174214;transition:transform .18s ease,box-shadow .2s ease}
-    .entry button:hover{transform:translateY(-2px);box-shadow:0 6px 18px #c85a3233}
+    .enter-link{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1px solid #d3b4eb;border-radius:999px;background:white;color:var(--ink);font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px #2c174214;transition:transform .18s ease,box-shadow .2s ease}
+    .enter-link:hover{transform:translateY(-2px);box-shadow:0 6px 18px #c85a3233}
     .flame{font-size:24px}
     .note{margin:12px 0 0;color:var(--soft);font:12px system-ui,sans-serif}
     .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 62%,#ffc67dd9,#c85a3266 47%,#f0b25429 76%);transition:opacity 1s}
@@ -30,35 +34,26 @@
 <body>
   <div class="glow" aria-hidden="true"></div>
   <main class="book" aria-label="Couverture du carnet de Lily">
-    <section class="page">
-      <div class="eyebrow">Journal intime · Pages trouvées</div>
+    <section class="page" id="annexe">
+      <div class="eyebrow">Annexe · Présentation du carnet</div>
       <h1>Le Carnet de<br>Lily</h1>
       <img class="flower-art" src="assets/lys-de-feu.svg" alt="Illustration originale d'un lys violet qui s'épanouit dans les flammes">
+      <p class="section-title">Parcourir le carnet</p>
+      <nav class="site-nav" aria-label="Sections du Carnet de Lily">
+        <a href="#annexe" aria-current="page">1 · Annexe</a>
+        <a href="chambre.html">2 · Chambre</a>
+        <a href="video.html">3 · Vidéo</a>
+        <a href="lys-feu-reconstruction.html">4 · Lys de flamme</a>
+      </nav>
       <blockquote>
         « On m'a donné un prénom de fleur fragile, mais c'est sous la cendre que j'apprends à éclore. »
         <cite>— Fragment du Var</cite>
       </blockquote>
       <div class="entry">
-        <button id="enter" type="button"><span class="flame" aria-hidden="true">🔥</span><span id="buttonText">Clique sur la flamme pour entrer dans la chambre de Lily</span></button>
-        <p class="note" id="note">Une étincelle suffit pour ouvrir la chambre de Lily.</p>
+        <a class="enter-link" href="chambre.html"><span class="flame" aria-hidden="true">🔥</span><span>Entrer dans la chambre de Lily</span></a>
+        <p class="note">Une étincelle suffit pour ouvrir la chambre de Lily.</p>
       </div>
     </section>
   </main>
-  <script>
-    const enter = document.querySelector("#enter");
-    enter.addEventListener("click", () => {
-      enter.disabled = true;
-      document.body.classList.add("lit");
-      document.querySelector("#buttonText").textContent = "La flamme s'allume…";
-      document.querySelector("#note").textContent = "Ouverture de la chambre de Lily…";
-      window.setTimeout(() => {
-        if (window.location.hostname === "htmlpreview.github.io") {
-          window.location.href = "https://htmlpreview.github.io/?https://github.com/carameljojo2-lab/carnet-de-lily/blob/main/chambre.html";
-        } else {
-          window.location.href = "chambre.html";
-        }
-      }, 800);
-    });
-  </script>
 </body>
 </html>

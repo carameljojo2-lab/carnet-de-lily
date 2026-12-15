@@ -10,6 +10,7 @@
     :root{--night:#160c22;--night2:#241238;--deep:#2c1742;--plum:#47256b;--violet:#a272d9;--lav:#f7f1fd;--card:#fdfaff;--border:#dcc5f2;--ink:#20102f;--muted:#4e3269;--light:#f8f2ff;--ember:#c85a32;--gold:#e5a443;--green:#377865}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 8%,#a272d947,transparent 44%),radial-gradient(circle at 88% 14%,#e5a4432e,transparent 40%),linear-gradient(160deg,var(--night),var(--night2) 52%,var(--deep))}
     .shell{max-width:1080px;margin:auto;padding:20px 16px 54px}.hero{padding:24px;color:var(--light);border:1px solid #d2b9f052;border-radius:22px;background:linear-gradient(135deg,#47256bf0,#2c1742f5);box-shadow:0 22px 55px -16px #08030fc2}
+    .site-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.site-nav a{padding:9px 13px;border:1px solid #d2b9f066;border-radius:999px;background:#2c1742db;color:var(--light);font:700 13px system-ui,sans-serif;text-decoration:none}.site-nav a[aria-current=page]{border-color:var(--gold);background:var(--card);color:var(--ink)}
     .hero-top,.actions,.tabs,.header-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
     .flower-art{display:block;width:min(220px,70%);height:auto;margin:14px auto 0}
     h1{margin:4px 0 8px;font-size:clamp(27px,4vw,36px);line-height:1.2}.hero p{max-width:720px;margin:0;color:#dfc9f5}.button,.tab{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid #d2b9f066;border-radius:10px;background:#ffffff1a;color:var(--light);font:700 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}.button:hover,.tab:hover{background:#ffffff2e}.primary{border-color:#ffe0a899;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1b0d14}
@@ -25,10 +26,13 @@
 </head>
 <body>
   <div class="shell">
+    <nav class="site-nav" aria-label="Sections du Carnet de Lily">
+      <a href="index.html#annexe">1 · Annexe</a><a href="chambre.html" aria-current="page">2 · Chambre</a><a href="video.html">3 · Vidéo</a><a href="lys-feu-reconstruction.html">4 · Lys de flamme</a>
+    </nav>
     <header class="hero">
       <div class="hero-top">
         <div><div class="eyebrow">✦ La Chambre de Lily · Carnet de Lily</div><h1>La Chambre de Lily</h1><p>Explorez les fragments, découvrez la vidéo du lys de feu et reconstituez les liens entre les flammes et leurs indices.</p></div>
-        <div class="actions"><a class="button" href="index.html">← Revenir à la flamme</a><button class="button primary" id="editToggle" type="button">✎ Mode édition</button></div>
+        <div class="actions"><button class="button primary" id="editToggle" type="button">✎ Mode édition</button></div>
       </div>
       <img class="flower-art" src="assets/lys-de-feu.svg" alt="Illustration originale d'un lys violet au milieu des flammes">
       <div class="guide">
