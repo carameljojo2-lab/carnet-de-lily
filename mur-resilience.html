@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160c22">
+  <link rel="icon" href="data:,">
+  <title>Mur de résilience — Le Carnet de Lily</title>
+  <style>
+    :root{--night:#160c22;--mid:#241238;--deep:#2c1742;--lav:#f7f1fd;--card:#fdfaff;--border:#dcc5f2;--ink:#20102f;--muted:#4e3269;--violet:#a272d9;--ember:#c85a32;--gold:#e5a443;--green:#377865}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 8%,#a272d947,transparent 44%),radial-gradient(circle at 88% 14%,#e5a4432e,transparent 40%),linear-gradient(160deg,var(--night),#241238 52%,var(--deep))}
+    .shell{max-width:900px;margin:auto;padding:20px 16px 54px}
+    .site-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.site-nav a{padding:9px 13px;border:1px solid #d2b9f066;border-radius:999px;background:#2c1742db;color:#f8f2ff;font:700 13px system-ui,sans-serif;text-decoration:none}.site-nav a[aria-current=page]{border-color:var(--gold);background:var(--card);color:var(--ink)}
+    .hero,.card{border:1px solid var(--border);border-radius:20px;background:var(--card);box-shadow:0 22px 55px -16px #08030fc2}
+    .hero{padding:22px;margin-bottom:16px;color:#f8f2ff;border-color:#d2b9f052;background:linear-gradient(135deg,#47256bf0,#2c1742f5)}
+    .eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{margin:5px 0 8px;font-size:clamp(28px,5vw,38px);line-height:1.15}
+    .hero p{max-width:680px;margin:0;color:#dfc9f5}
+    .flower-art{display:block;width:min(165px,48%);height:auto;margin:8px auto 0}
+    .card{padding:22px}
+    h2{margin:0;color:var(--deep);font-size:20px}
+    .muted{color:var(--muted)}
+    .privacy{margin:5px 0 18px;font-size:13px}
+    label{display:block;margin-bottom:7px;color:var(--deep);font-weight:750}
+    textarea{display:block;width:100%;min-height:130px;padding:12px;border:1px solid #c4a3e8;border-radius:12px;background:white;color:var(--ink);font:15px/1.5 system-ui,sans-serif;resize:vertical}
+    textarea:focus{outline:3px solid #a272d955;border-color:var(--violet)}
+    .form-footer,.wall-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .form-footer{margin-top:10px}
+    .counter,.feedback,.empty{font-size:13px;color:var(--muted)}
+    .feedback{min-height:20px;margin:8px 0 0}
+    .feedback.error{color:#9e2a2b}
+    .button{padding:10px 15px;border:1px solid #ffd496a6;border-radius:10px;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1b0d14;font:800 14px system-ui,sans-serif;cursor:pointer}
+    .button.secondary{border-color:var(--border);background:white;color:var(--deep)}
+    .button:hover{filter:brightness(1.04)}
+    .wall{margin-top:18px}
+    .wall-heading{margin-bottom:10px}
+    .entries{display:grid;gap:12px}
+    .entry{position:relative;display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;min-height:112px;padding:14px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,#fff,#f4ebfc);overflow:hidden}
+    .entry[hidden]{display:none}
+    .entry-flower{width:74px;height:74px;object-fit:contain}
+    .entry-text{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+    .entry-date{display:block;margin-top:8px;color:var(--muted);font-size:11px}
+    .delete-entry{position:absolute;top:8px;right:8px;padding:5px 8px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--muted);font:12px system-ui,sans-serif;cursor:pointer}
+    .entry.is-new{animation:appear .55s ease-out both}
+    .entry.is-new .entry-flower{animation:bloom .8s cubic-bezier(.2,.8,.2,1) both}
+    .empty{padding:24px;text-align:center;border:1px dashed var(--border);border-radius:14px;background:var(--lav)}
+    @keyframes appear{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes bloom{0%{opacity:0;transform:scale(.15) rotate(-35deg)}65%{opacity:1;transform:scale(1.16) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+    @media(max-width:520px){.hero,.card{padding:17px}.entry{grid-template-columns:58px 1fr;padding:12px}.entry-flower{width:56px;height:56px}.delete-entry{position:static;justify-self:start;grid-column:2}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="site-nav" aria-label="Sections du Carnet de Lily">
+      <a href="index.html#annexe">1 · Annexe</a>
+      <a href="chambre.html">2 · Chambre</a>
+      <a href="video.html">3 · Vidéo</a>
+      <a href="lys-feu-reconstruction.html">4 · Lys de flamme</a>
+      <a href="mur-resilience.html" aria-current="page">5 · Mur de résilience</a>
+    </nav>
+    <header class="hero">
+      <div class="eyebrow">Le Carnet de Lily · Espace d'écriture</div>
+      <h1>Mur de résilience</h1>
+      <p>Dépose ici une pensée, une force ou un petit pas qui t'aide à avancer. Chaque nouveau texte fait éclore une fleur.</p>
+      <img class="flower-art" src="assets/lys-de-feu.svg" alt="Lys violet qui s'épanouit dans les flammes">
+    </header>
+    <section class="card" aria-labelledby="write-title">
+      <h2 id="write-title">Une pensée à faire éclore</h2>
+      <p class="privacy">Tes textes restent sur cet appareil dans ce navigateur. Ils ne sont pas publiés ni visibles par les autres visiteurs.</p>
+      <form id="entry-form">
+        <label for="entry-text">Ton texte sur la résilience</label>
+        <textarea id="entry-text" maxlength="500" required placeholder="Par exemple : Aujourd'hui, j'ai trouvé la force de faire un petit pas…"></textarea>
+        <div class="form-footer">
+          <span class="counter" id="counter">0 / 500</span>
+          <button class="button" type="submit">Faire éclore ma pensée ✿</button>
+        </div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="wall" aria-labelledby="wall-title">
+      <div class="wall-heading">
+        <h2 id="wall-title">Mes pensées fleuries</h2>
+        <button class="button secondary" id="clear-entries" type="button" hidden>Effacer mes textes</button>
+      </div>
+      <div class="entries" id="entries" aria-live="polite"></div>
+      <p class="empty" id="empty">Tes pensées apparaîtront ici. Écris la première pour voir éclore une fleur.</p>
+    </section>
+  </main>
+  <script>
+    const storageKey = "carnet-de-lily-resilience-v1";
+    const form = document.querySelector("#entry-form");
+    const input = document.querySelector("#entry-text");
+    const counter = document.querySelector("#counter");
+    const feedback = document.querySelector("#feedback");
+    const entriesContainer = document.querySelector("#entries");
+    const emptyMessage = document.querySelector("#empty");
+    const clearButton = document.querySelector("#clear-entries");
+
+    function readEntries() {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || !parsed.every(entry =>
+        entry && typeof entry.id === "string" && typeof entry.text === "string" &&
+        typeof entry.date === "string"
+      )) {
+        throw new Error("Les textes enregistrés ne sont pas dans un format reconnu.");
+      }
+      return parsed;
+    }
+
+    let entries;
+    try {
+      entries = readEntries();
+    } catch (error) {
+      entries = [];
+      feedback.textContent = "Impossible de lire les textes enregistrés dans ce navigateur.";
+      feedback.classList.add("error");
+    }
+
+    function saveEntries() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(entries));
+        feedback.textContent = "";
+        feedback.classList.remove("error");
+        return true;
+      } catch (error) {
+        feedback.textContent = "L'enregistrement a échoué. Vérifie l'espace disponible dans le navigateur.";
+        feedback.classList.add("error");
+        return false;
+      }
+    }
+
+    function renderEntries(animatedId = "") {
+      entriesContainer.replaceChildren();
+      emptyMessage.hidden = entries.length > 0;
+      clearButton.hidden = entries.length === 0;
+      entries.forEach(entry => {
+        const card = document.createElement("article");
+        card.className = `entry${entry.id === animatedId ? " is-new" : ""}`;
+
+        const flower = document.createElement("img");
+        flower.className = "entry-flower";
+        flower.src = "assets/lys-de-feu.svg";
+        flower.alt = entry.id === animatedId ? "Une fleur vient d'éclore" : "Fleur du mur de résilience";
+        flower.setAttribute("aria-hidden", "false");
+
+        const content = document.createElement("div");
+        const text = document.createElement("p");
+        text.className = "entry-text";
+        text.textContent = entry.text;
+
+        const date = document.createElement("time");
+        date.className = "entry-date";
+        date.dateTime = entry.date;
+        date.textContent = new Date(entry.date).toLocaleString("fr-FR", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        });
+
+        const remove = document.createElement("button");
+        remove.className = "delete-entry";
+        remove.type = "button";
+        remove.textContent = "Supprimer";
+        remove.setAttribute("aria-label", "Supprimer cette pensée");
+        remove.addEventListener("click", () => {
+          const previousEntries = entries;
+          entries = entries.filter(item => item.id !== entry.id);
+          if (saveEntries()) renderEntries();
+          else entries = previousEntries;
+        });
+
+        content.append(text, date);
+        card.append(flower, content, remove);
+        entriesContainer.append(card);
+      });
+    }
+
+    input.addEventListener("input", () => {
+      counter.textContent = `${input.value.length} / 500`;
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) {
+        feedback.textContent = "Écris quelques mots avant de faire éclore ta pensée.";
+        feedback.classList.add("error");
+        return;
+      }
+      const id = window.crypto && typeof window.crypto.randomUUID === "function"
+        ? window.crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const entry = { id, text, date: new Date().toISOString() };
+      entries = [entry, ...entries];
+      if (!saveEntries()) {
+        entries = entries.filter(item => item.id !== entry.id);
+        return;
+      }
+      form.reset();
+      counter.textContent = "0 / 500";
+      renderEntries(entry.id);
+    });
+
+    clearButton.addEventListener("click", () => {
+      if (!window.confirm("Effacer tous tes textes enregistrés sur cet appareil ?")) return;
+      const previousEntries = entries;
+      entries = [];
+      if (saveEntries()) renderEntries();
+      else entries = previousEntries;
+    });
+
+    renderEntries();
+  </script>
+</body>
+</html>
