@@ -11,6 +11,7 @@
     *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 8%,#a272d947,transparent 44%),radial-gradient(circle at 88% 14%,#e5a4432e,transparent 40%),linear-gradient(160deg,var(--night),var(--night2) 52%,var(--deep))}
     .shell{max-width:1080px;margin:auto;padding:20px 16px 54px}.hero{padding:24px;color:var(--light);border:1px solid #d2b9f052;border-radius:22px;background:linear-gradient(135deg,#47256bf0,#2c1742f5);box-shadow:0 22px 55px -16px #08030fc2}
     .hero-top,.actions,.tabs,.header-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .flower-art{display:block;width:min(220px,70%);height:auto;margin:14px auto 0}
     h1{margin:4px 0 8px;font-size:clamp(27px,4vw,36px);line-height:1.2}.hero p{max-width:720px;margin:0;color:#dfc9f5}.button,.tab{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid #d2b9f066;border-radius:10px;background:#ffffff1a;color:var(--light);font:700 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}.button:hover,.tab:hover{background:#ffffff2e}.primary{border-color:#ffe0a899;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1b0d14}
     .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #d2b9f033}.guide div{padding:12px;border:1px solid #d2b9f038;border-radius:12px;background:#160c2285}.guide strong{display:block;margin-bottom:3px;color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.guide p{font-size:13px}
     .tabs{justify-content:flex-start;margin:18px 0}.tab{border-radius:13px;background:#2c1742db;font-size:14px}.tab[aria-selected="true"]{border-color:var(--gold);background:var(--card);color:var(--ink)}
@@ -29,6 +30,7 @@
         <div><div class="eyebrow">✦ La Chambre de Lily · Carnet de Lily</div><h1>La Chambre de Lily</h1><p>Explorez les fragments, découvrez la vidéo du lys de feu et reconstituez les liens entre les flammes et leurs indices.</p></div>
         <div class="actions"><a class="button" href="index.html">← Revenir à la flamme</a><button class="button primary" id="editToggle" type="button">✎ Mode édition</button></div>
       </div>
+      <img class="flower-art" src="assets/lys-de-feu.svg" alt="Illustration originale d'un lys violet au milieu des flammes">
       <div class="guide">
         <div><strong>Étape 1 · Explorer</strong><p>Ouvrez chaque fragment pour faire monter la jauge de pétales.</p></div>
         <div><strong>Étape 2 · Découvrir</strong><p>Consultez la vidéo du lys de feu et les explications.</p></div>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="title description">
+  <title id="title">Le lys de feu</title>
+  <desc id="description">Illustration originale d'un lys violet qui s'épanouit au milieu de flammes dorées.</desc>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#f8c56d" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f8c56d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" x2="0" y1="1" y2="0">
+      <stop stop-color="#d94b2b" stop-opacity=".15"/>
+      <stop offset=".62" stop-color="#f28b3c" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffe3a0" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="petal" x1=".15" x2=".85" y1="1" y2="0">
+      <stop stop-color="#713e9b"/>
+      <stop offset=".55" stop-color="#bd83df"/>
+      <stop offset="1" stop-color="#f4d5ff"/>
+    </linearGradient>
+    <linearGradient id="petalLight" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#a34caa"/>
+      <stop offset=".6" stop-color="#e6a3e6"/>
+      <stop offset="1" stop-color="#fff0d6"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" x2="1">
+      <stop stop-color="#4f8468"/>
+      <stop offset="1" stop-color="#a8bd72"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="320" cy="292" rx="230" ry="230" fill="url(#halo)"/>
+  <path d="M320 452C264 376 292 338 310 304c-4 49 12 53 10 92 19-64 71-87 58-154 64 86 31 146-5 210Z" fill="url(#flame)" opacity=".8"/>
+  <path d="M320 451c-26-52-54-78-47-126 20 24 31 33 47 43 12-45 38-75 31-119 53 67 34 132-2 202Z" fill="url(#flame)" opacity=".62"/>
+  <path d="M319 278c-3 81 1 152-1 214" fill="none" stroke="url(#stem)" stroke-linecap="round" stroke-width="12"/>
+  <path d="M317 385c-65-57-114-42-145-12 57 2 91 19 145 38M320 424c58-54 106-54 143-34-50 13-84 34-143 51" fill="none" stroke="url(#stem)" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <path d="M313 247C272 212 264 143 320 67c56 76 48 145 7 180-4-48-5-79-7-119-2 40-3 71-7 119Z" fill="url(#petalLight)" stroke="#f4d5ff" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M309 254c-69-2-130-39-168-113 91-1 151 36 177 102-39-28-67-49-102-73 29 30 55 54 93 84Z" fill="url(#petal)" stroke="#edc9ff" stroke-opacity=".65" stroke-width="3"/>
+  <path d="M331 254c69-2 130-39 168-113-91-1-151 36-177 102 39-28 67-49 102-73-29 30-55 54-93 84Z" fill="url(#petal)" stroke="#edc9ff" stroke-opacity=".65" stroke-width="3"/>
+  <path d="M309 260c-68 20-132 7-191-47 81-31 152-21 199 33-49-15-82-25-123-34 38 18 70 32 115 48Z" fill="url(#petalLight)" stroke="#edc9ff" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M331 260c68 20 132 7 191-47-81-31-152-21-199 33 49-15 82-25 123-34-38 18-70 32-115 48Z" fill="url(#petalLight)" stroke="#edc9ff" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M313 263c-45 43-96 60-157 44 43-52 96-72 153-55-39 9-67 16-101 31 35-6 64-12 105-20Z" fill="url(#petal)" stroke="#edc9ff" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M327 263c45 43 96 60 157 44-43-52-96-72-153-55 39 9 67 16 101 31-35-6-64-12-105-20Z" fill="url(#petal)" stroke="#edc9ff" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M319 267c-36-14-61-32-82-57m83 57c31-20 54-36 78-59m-78 59c-8-28-13-56-14-86m14 86c8-28 13-56 14-86" fill="none" stroke="#ffe2a0" stroke-linecap="round" stroke-width="3"/>
+  <g fill="#ffd46e">
+    <circle cx="238" cy="208" r="5"/><circle cx="398" cy="208" r="5"/>
+    <circle cx="306" cy="181" r="5"/><circle cx="334" cy="181" r="5"/>
+  </g>
+  <circle cx="320" cy="260" r="11" fill="#ffd46e"/>
+</svg>

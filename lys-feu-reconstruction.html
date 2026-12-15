@@ -10,6 +10,7 @@
     :root{--night:#160c22;--mid:#241238;--deep:#2c1742;--lav:#f7f1fd;--card:#fdfaff;--border:#dcc5f2;--ink:#20102f;--muted:#4e3269;--violet:#6a3a9c;--ember:#c85a32;--gold:#e5a443;--green:#377865}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 8%,#a272d947,transparent 44%),linear-gradient(160deg,var(--night),var(--mid) 55%,var(--deep))}
     .shell{max-width:860px;margin:auto;padding:86px 16px 50px}.topbar{position:fixed;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px}.topbar a{padding:9px 14px;border:1px solid #d2b9f066;border-radius:999px;background:#2c1742e8;color:#f8f2ff;text-decoration:none;font-weight:700}
+    .flower-art{display:block;width:min(190px,65%);height:auto;margin:0 auto 10px}
     .card{padding:24px;border:1px solid var(--border);border-radius:22px;background:var(--card);box-shadow:0 22px 55px -16px #08030fc2}.eyebrow{color:var(--ember);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}h1{margin:6px 0;color:var(--deep);font-size:clamp(27px,5vw,38px)}.muted{color:var(--muted)}
     .game{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin-top:20px}.panel{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--lav)}h2{margin:0 0 10px;color:var(--deep);font-size:18px}.clues,.answers{display:grid;gap:10px}.clue{padding:11px;border:1px solid var(--border);border-radius:10px;background:#fff}.clue strong{display:block;color:var(--violet)}.slot{padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff}.slot label{display:block;margin-bottom:6px;font-weight:800;color:var(--deep)}select{width:100%;padding:9px;border:1px solid #c4a3e8;border-radius:8px;background:#fff;color:var(--ink);font:14px system-ui,sans-serif}
     .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.button{padding:10px 15px;border:1px solid #ffd496a6;border-radius:10px;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1b0d14;font-weight:800;cursor:pointer}.button.secondary{border-color:var(--border);background:#fff;color:var(--deep)}.result{min-height:26px;margin-top:12px;font-weight:800}.success{color:var(--green)}.error{color:#9e2a2b}.footer{margin-top:16px;color:#dfc9f5;text-align:center;font-size:12px}
@@ -20,6 +21,7 @@
   <nav class="topbar" aria-label="Navigation"><a href="chambre.html">← Chambre de Lily</a><a href="video.html">Espace vidéo →</a></nav>
   <main class="shell">
     <section class="card">
+      <img class="flower-art" src="assets/lys-de-feu.svg" alt="Illustration originale d'un lys violet au milieu des flammes">
       <div class="eyebrow">🕯️ Liste de feu &amp; résilience</div>
       <h1>Reconstruire les liens</h1>
       <p class="muted">Chaque symbole porte une trace. Reliez chaque flamme à l'indice qui lui correspond, puis vérifiez vos réponses.</p>
