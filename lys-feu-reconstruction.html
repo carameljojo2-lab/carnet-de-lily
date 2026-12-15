@@ -44,6 +44,17 @@
     <footer class="footer">Le Carnet de Lily · Jeu symbolique de résilience</footer>
   </main>
   <script>
+    if (window.location.hostname === "htmlpreview.github.io") {
+      const previewBase = "https://htmlpreview.github.io/?https://github.com/carameljojo2-lab/carnet-de-lily/blob/main/";
+      document.querySelectorAll("a[href]").forEach(link => {
+        const href = link.getAttribute("href");
+        if (href && !/^(?:https?:|mailto:|tel:|#)/.test(href)) {
+          link.href = previewBase + href.replace(/^\.?\//, "");
+        }
+      });
+    }
+  </script>
+  <script>
     const answers = { braise: "A", racine: "B", cendre: "C", lys: "D" };
     const form = document.querySelector("#game");
     form.addEventListener("submit", event => {

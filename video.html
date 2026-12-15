@@ -28,6 +28,17 @@
     </section>
   </main>
   <script>
+    if (window.location.hostname === "htmlpreview.github.io") {
+      const previewBase = "https://htmlpreview.github.io/?https://github.com/carameljojo2-lab/carnet-de-lily/blob/main/";
+      document.querySelectorAll("a[href]").forEach(link => {
+        const href = link.getAttribute("href");
+        if (href && !/^(?:https?:|mailto:|tel:|#)/.test(href)) {
+          link.href = previewBase + href.replace(/^\.?\//, "");
+        }
+      });
+    }
+  </script>
+  <script>
     const canvas = document.querySelector("#petals");
     const context = canvas.getContext("2d");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -92,6 +92,17 @@
     <footer class="footer">Le Carnet de Lily · Une expérience interactive de lecture et de résilience</footer>
   </div>
   <script>
+    if (window.location.hostname === "htmlpreview.github.io") {
+      const previewBase = "https://htmlpreview.github.io/?https://github.com/carameljojo2-lab/carnet-de-lily/blob/main/";
+      document.querySelectorAll("a[href]").forEach(link => {
+        const href = link.getAttribute("href");
+        if (href && !/^(?:https?:|mailto:|tel:|#)/.test(href)) {
+          link.href = previewBase + href.replace(/^\.?\//, "");
+        }
+      });
+    }
+  </script>
+  <script>
     const defaults = [
       { title: "La fenêtre", body: "La lumière du soir dessine un carré pâle sur le plancher. La chambre semble garder le souvenir de chaque saison." },
       { title: "Le carnet entrouvert", body: "Quelques phrases s'arrêtent au milieu d'une pensée. Les mots parlent de courage, de doutes et de la patience nécessaire pour recommencer." },
