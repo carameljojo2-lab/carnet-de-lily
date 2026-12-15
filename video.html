@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160c22">
+  <title>Vidéo Lys de Feu — Le Carnet de Lily</title>
+  <style>
+    :root{--night:#160c22;--mid:#241238;--deep:#2c1742;--card:#fdfaff;--border:#dcc5f2;--ink:#20102f;--muted:#4e3269;--light:#f8f2ff;--orange:#f4722b;--red:#d92b2b;--gold:#e5a443}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:linear-gradient(160deg,var(--night),var(--mid) 55%,var(--deep));font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+    #petals{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.topbar{position:fixed;top:14px;left:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}.topbar a,.button{padding:9px 14px;border:1px solid #d2b9f06b;border-radius:999px;background:#2c1742e6;color:var(--light);font-weight:700;text-decoration:none}.container{position:relative;z-index:1;display:grid;min-height:100vh;max-width:760px;margin:auto;padding:90px 16px;place-items:center}.card{width:100%;padding:24px 22px;border:1px solid var(--border);border-radius:22px;background:#fdfafff2}.card h1{margin:0 0 10px;color:var(--deep);font-size:clamp(26px,5vw,36px)}.card p{color:var(--muted);line-height:1.7}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.button{display:inline-flex;background:linear-gradient(135deg,var(--red),var(--orange));border-color:#ffd496a6;color:#fff}.button.secondary{background:#f7f1fd;border-color:var(--border);color:var(--deep)}.note{font-size:12px;color:var(--muted)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <nav class="topbar" aria-label="Navigation"><a href="chambre.html">← Chambre de Lily</a><a href="lys-feu-reconstruction.html">Jeu de résilience →</a></nav>
+  <main class="container">
+    <section class="card">
+      <h1>Vidéo du Lys de Feu</h1>
+      <p>Cette page rassemble la publication Instagram du lys de feu et le chemin vers le jeu de reconstruction. Le lien externe s'ouvre dans un nouvel onglet.</p>
+      <div class="actions">
+        <a class="button" href="https://www.instagram.com/reel/C3YA0iBCE9y/?fqnt=NDgxbGRsMWdIZWVm" target="_blank" rel="noopener noreferrer">Voir la vidéo sur Instagram ↗</a>
+        <a class="button secondary" href="lys-feu-reconstruction.html">Liste de feu &amp; résilience →</a>
+      </div>
+      <p class="note">La vidéo est hébergée par Instagram ; sa disponibilité dépend de la plateforme.</p>
+    </section>
+  </main>
+  <script>
+    const canvas = document.querySelector("#petals");
+    const context = canvas.getContext("2d");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width, height;
+    const colors = ["#f45d22", "#d92626", "#ff8c24"];
+    const petals = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), radius: 4 + Math.random() * 5, speed: .0015 + Math.random() * .0015, drift: (Math.random() - .5) * .0007, phase: Math.random() * 6.28, angle: Math.random() * 6.28, color: colors[Math.floor(Math.random() * colors.length)] }));
+    function resize() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth; height = window.innerHeight;
+      canvas.width = width * ratio; canvas.height = height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    function draw() {
+      context.clearRect(0, 0, width, height);
+      petals.forEach(p => {
+        if (!reduceMotion) { p.phase += .025; p.x += p.drift + Math.sin(p.phase) * .00025; p.y += p.speed; p.angle += .025; }
+        if (p.y > 1.05) { p.y = -.03; p.x = Math.random(); }
+        context.save(); context.translate(p.x * width, p.y * height); context.rotate(p.angle); context.globalAlpha = .8; context.beginPath(); context.ellipse(0, 0, p.radius * 1.35, p.radius * .65, 0, 0, Math.PI * 2); context.fillStyle = p.color; context.fill(); context.restore();
+      });
+      if (!reduceMotion) requestAnimationFrame(draw);
+    }
+    window.addEventListener("resize", resize);
+    resize(); draw();
+  </script>
+</body>
+</html>

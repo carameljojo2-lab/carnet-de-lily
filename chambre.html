@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160c22">
+  <title>La Chambre de Lily — Carnet Lys de Feu</title>
+  <style>
+    :root{--night:#160c22;--night2:#241238;--deep:#2c1742;--plum:#47256b;--violet:#a272d9;--lav:#f7f1fd;--card:#fdfaff;--border:#dcc5f2;--ink:#20102f;--muted:#4e3269;--light:#f8f2ff;--ember:#c85a32;--gold:#e5a443;--green:#377865}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 8%,#a272d947,transparent 44%),radial-gradient(circle at 88% 14%,#e5a4432e,transparent 40%),linear-gradient(160deg,var(--night),var(--night2) 52%,var(--deep))}
+    .shell{max-width:1080px;margin:auto;padding:20px 16px 54px}.hero{padding:24px;color:var(--light);border:1px solid #d2b9f052;border-radius:22px;background:linear-gradient(135deg,#47256bf0,#2c1742f5);box-shadow:0 22px 55px -16px #08030fc2}
+    .hero-top,.actions,.tabs,.header-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{margin:4px 0 8px;font-size:clamp(27px,4vw,36px);line-height:1.2}.hero p{max-width:720px;margin:0;color:#dfc9f5}.button,.tab{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid #d2b9f066;border-radius:10px;background:#ffffff1a;color:var(--light);font:700 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}.button:hover,.tab:hover{background:#ffffff2e}.primary{border-color:#ffe0a899;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1b0d14}
+    .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #d2b9f033}.guide div{padding:12px;border:1px solid #d2b9f038;border-radius:12px;background:#160c2285}.guide strong{display:block;margin-bottom:3px;color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.guide p{font-size:13px}
+    .tabs{justify-content:flex-start;margin:18px 0}.tab{border-radius:13px;background:#2c1742db;font-size:14px}.tab[aria-selected="true"]{border-color:var(--gold);background:var(--card);color:var(--ink)}
+    .panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}.card{padding:20px;border:1px solid var(--border);border-radius:20px;background:var(--card);box-shadow:0 22px 55px -16px #08030fc2}.card+.card{margin-top:14px}.card h2{margin:0;color:var(--deep);font-size:19px}.muted{color:var(--muted);font-size:14px}.pill{padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:#efe4fc;color:var(--plum);font-size:11px;font-weight:800}
+    .fragments{display:grid;gap:10px}.fragment{width:100%;padding:13px 14px;text-align:left;border:1px solid var(--border);border-left:4px solid var(--violet);border-radius:13px;background:var(--lav);color:var(--ink);cursor:pointer}.fragment:hover{border-color:var(--plum);transform:translateY(-1px)}.fragment h3{margin:0;font-size:15px}.fragment p{display:none;margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--border);color:var(--muted);font-size:14px}.fragment[aria-expanded="true"]{border-left-color:var(--ember);background:white}.fragment[aria-expanded="true"] p{display:block}
+    .track{height:12px;margin:10px 0 8px;overflow:hidden;border:1px solid var(--border);border-radius:99px;background:#eadcf9}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--ember),var(--gold));transition:width .25s}.secret{margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--lav)}.secret-row{display:flex;gap:8px;margin-top:10px}.input{width:100%;min-width:0;padding:10px 11px;border:1px solid #c4a3e8;border-radius:9px;background:#fff;color:var(--ink);font:14px system-ui,sans-serif}.feedback{min-height:22px;margin-top:7px;font-size:13px;font-weight:700}.ok{color:var(--green)}.bad{color:#9e2a2b}.editbar{display:none;margin:14px 0;padding:14px;border:2px solid var(--ember);border-radius:14px;background:var(--lav);color:var(--ink)}body.editing .editbar{display:block}.edit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.editbar .button{border-color:var(--border);background:white;color:var(--ink)}.editbar input[type=file]{display:none}
+    .list{display:grid;gap:10px;padding:0;list-style:none}.list li{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--lav)}.list strong{display:block;color:var(--plum);font-size:11px;text-transform:uppercase}.external{color:var(--plum);font-weight:700}.slot{display:grid;gap:9px;margin-top:12px}.slot-row{padding:12px;border:1px dashed var(--violet);border-radius:10px;background:white}.slot-row label{display:block;margin-bottom:6px;color:var(--deep);font-weight:800}.slot-row select{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:white;color:var(--ink);font:14px system-ui,sans-serif}.result{min-height:24px;margin-top:10px;font-weight:700}.footer{margin-top:22px;text-align:center;color:#dfc9f5;font-size:12px}.notice{font-size:12px;color:var(--muted)}
+    @media(max-width:800px){.guide,.grid{grid-template-columns:1fr}}@media(max-width:520px){.hero{padding:18px}.card{padding:16px}.secret-row{flex-direction:column}.tabs{display:grid;grid-template-columns:1fr}.tab{justify-content:center}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div><div class="eyebrow">✦ La Chambre de Lily · Carnet de Lily</div><h1>La Chambre de Lily</h1><p>Explorez les fragments, découvrez la vidéo du lys de feu et reconstituez les liens entre les flammes et leurs indices.</p></div>
+        <div class="actions"><a class="button" href="index.html">← Revenir à la flamme</a><button class="button primary" id="editToggle" type="button">✎ Mode édition</button></div>
+      </div>
+      <div class="guide">
+        <div><strong>Étape 1 · Explorer</strong><p>Ouvrez chaque fragment pour faire monter la jauge de pétales.</p></div>
+        <div><strong>Étape 2 · Découvrir</strong><p>Consultez la vidéo du lys de feu et les explications.</p></div>
+        <div><strong>Étape 3 · Reconstruire</strong><p>Associez chaque flamme à son indice dans le jeu de résilience.</p></div>
+      </div>
+    </header>
+    <section class="editbar" aria-label="Outils d'édition">
+      <strong>Mode édition actif</strong> — Les modifications restent dans le stockage local de ce navigateur.
+      <div class="edit-actions">
+        <button class="button" id="addFragment" type="button">+ Ajouter un fragment</button>
+        <button class="button" id="exportData" type="button">Exporter JSON</button>
+        <label class="button" for="importFile">Importer JSON<input id="importFile" type="file" accept=".json,application/json"></label>
+        <button class="button" id="resetData" type="button">Réinitialiser mes données</button>
+      </div>
+    </section>
+    <nav class="tabs" aria-label="Sections de la chambre">
+      <button class="tab" id="tab-carnet" type="button" role="tab" aria-selected="true" aria-controls="panel-carnet">✦ Fragments &amp; repères</button>
+      <button class="tab" id="tab-video" type="button" role="tab" aria-selected="false" aria-controls="panel-video">🔥 Vidéo &amp; explications</button>
+      <button class="tab" id="tab-flammes" type="button" role="tab" aria-selected="false" aria-controls="panel-flammes">🕯️ Flammes &amp; indices</button>
+    </nav>
+    <main>
+      <section class="panel active" id="panel-carnet" role="tabpanel" aria-labelledby="tab-carnet">
+        <div class="grid">
+          <div>
+            <section class="card">
+              <div class="header-row"><h2>Fragments de la chambre</h2><span class="pill">Sans spoiler de fin</span></div>
+              <p class="muted">Ouvrez chaque fragment pour lire les traces de la chambre.</p>
+              <div class="fragments" id="fragments"></div>
+            </section>
+            <section class="card">
+              <div class="header-row"><h2>Éclosion &amp; piste secrète</h2><span class="pill" id="counter">0 / 0 ouverts</span></div>
+              <p class="muted">Chaque lecture fait avancer l'exploration de la chambre.</p>
+              <div class="track" aria-label="Progression des fragments"><div class="fill" id="progress"></div></div>
+              <div class="secret">
+                <strong>Mot-clé caché</strong>
+                <p class="muted">Essayez « braise », « lys de feu » ou « renaissance ».</p>
+                <form class="secret-row" id="secretForm"><input class="input" id="secretCode" type="text" placeholder="Saisir un mot-clé" aria-label="Mot-clé"><button class="button primary" type="submit">Déverrouiller</button></form>
+                <div class="feedback" id="secretFeedback" aria-live="polite"></div>
+                <p class="muted" id="secretMessage" hidden>« Même après le feu, une nouvelle histoire peut éclore. »</p>
+              </div>
+            </section>
+          </div>
+          <aside>
+            <section class="card"><h2>Repères</h2><ul class="list">
+              <li><strong>Lieu</strong>La chambre de Lily</li><li><strong>Symbole</strong>Le lys de feu</li><li><strong>Thèmes</strong>Mémoire · résilience · renaissance</li>
+            </ul></section>
+            <section class="card"><h2>Une étincelle de plus</h2><p class="muted">La vidéo et le jeu sont accessibles à tout moment. Ta progression est enregistrée uniquement sur cet appareil.</p><a class="button primary" href="video.html">Voir le lys de feu →</a></section>
+          </aside>
+        </div>
+      </section>
+      <section class="panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video">
+        <section class="card"><h2>Vidéo du Lys de Feu</h2><p class="muted">Ouvrez la publication Instagram, puis revenez ici pour poursuivre l'exploration.</p><a class="button primary" href="video.html">🎬 Ouvrir l'espace vidéo</a></section>
+      </section>
+      <section class="panel" id="panel-flammes" role="tabpanel" aria-labelledby="tab-flammes">
+        <section class="card"><div class="header-row"><h2>Liste de flammes &amp; indices</h2><span class="pill">Jeu d'association</span></div><p class="muted">Pour chaque flamme, choisissez l'indice qui lui correspond. Il n'y a pas de chronomètre : prenez le temps de réfléchir.</p>
+          <form id="puzzleForm"><div class="slot" id="slots"></div><div class="actions" style="margin-top:14px"><button class="button primary" type="submit">Vérifier mes réponses</button><button class="button" id="clearPuzzle" type="button">Effacer</button></div></form><div class="result" id="puzzleResult" aria-live="polite"></div>
+          <p class="notice">Les associations sont un petit jeu symbolique créé pour cette version du carnet.</p>
+        </section>
+      </section>
+    </main>
+    <footer class="footer">Le Carnet de Lily · Une expérience interactive de lecture et de résilience</footer>
+  </div>
+  <script>
+    const defaults = [
+      { title: "La fenêtre", body: "La lumière du soir dessine un carré pâle sur le plancher. La chambre semble garder le souvenir de chaque saison." },
+      { title: "Le carnet entrouvert", body: "Quelques phrases s'arrêtent au milieu d'une pensée. Les mots parlent de courage, de doutes et de la patience nécessaire pour recommencer." },
+      { title: "Le vase vide", body: "Au fond du vase, une poussière fine rappelle qu'une absence peut aussi laisser une place à quelque chose de nouveau." },
+      { title: "La braise", body: "Une lueur persiste sous la cendre. Elle ne brûle plus : elle éclaire doucement le chemin vers la suite." }
+    ];
+    const pairs = [
+      { flame: "La braise", clue: "Une petite lumière qui continue de vivre sous la cendre." },
+      { flame: "La racine", clue: "Ce qui ancre et nourrit la fleur, même loin des regards." },
+      { flame: "La cendre", clue: "La trace de ce qui a brûlé, mais aussi le sol d'un nouveau départ." },
+      { flame: "Le lys", clue: "Une fleur qui devient le symbole d'une renaissance." }
+    ];
+    const storageKey = "carnet-de-lily-v1";
+    function loadState() {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      return {
+        fragments: Array.isArray(saved.fragments) ? saved.fragments : defaults,
+        opened: Array.isArray(saved.opened) ? saved.opened : [],
+        matches: saved.matches && typeof saved.matches === "object" ? saved.matches : {}
+      };
+    }
+    let state = loadState();
+    function saveState() { localStorage.setItem(storageKey, JSON.stringify(state)); }
+    function renderFragments() {
+      const container = document.querySelector("#fragments");
+      container.replaceChildren();
+      state.fragments.forEach((item, index) => {
+        const button = document.createElement("button");
+        button.className = "fragment";
+        button.type = "button";
+        button.setAttribute("aria-expanded", String(state.opened.includes(index)));
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        const body = document.createElement("p");
+        body.textContent = item.body;
+        button.append(title, body);
+        button.addEventListener("click", () => {
+          if (!state.opened.includes(index)) state.opened.push(index);
+          else state.opened = state.opened.filter(value => value !== index);
+          button.setAttribute("aria-expanded", String(state.opened.includes(index)));
+          updateProgress();
+          saveState();
+        });
+        container.append(button);
+      });
+      updateProgress();
+    }
+    function updateProgress() {
+      const count = state.opened.length;
+      const total = state.fragments.length;
+      document.querySelector("#counter").textContent = `${count} / ${total} ouverts`;
+      document.querySelector("#progress").style.width = `${total ? Math.min(100, count / total * 100) : 0}%`;
+    }
+    function renderPuzzle() {
+      const slots = document.querySelector("#slots");
+      slots.replaceChildren();
+      const clues = pairs.map(item => item.clue).sort(() => Math.random() - 0.5);
+      pairs.forEach((item, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "slot-row";
+        const label = document.createElement("label");
+        label.htmlFor = `answer-${index}`;
+        label.textContent = item.flame;
+        const select = document.createElement("select");
+        select.id = label.htmlFor;
+        select.dataset.index = String(index);
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = "Choisir un indice…";
+        select.append(empty);
+        clues.forEach((clue, clueIndex) => {
+          const option = document.createElement("option");
+          option.value = clue;
+          option.textContent = `${String.fromCharCode(65 + clueIndex)} · ${clue}`;
+          select.append(option);
+        });
+        select.value = state.matches[index] || "";
+        select.addEventListener("change", () => {
+          state.matches[index] = select.value;
+          saveState();
+        });
+        wrapper.append(label, select);
+        slots.append(wrapper);
+      });
+    }
+    document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener("click", () => {
+      document.querySelectorAll('[role="tab"]').forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+      document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === tab.getAttribute("aria-controls")));
+    }));
+    document.querySelector("#secretForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const code = document.querySelector("#secretCode").value.trim().toLocaleLowerCase("fr");
+      const accepted = ["braise", "lys de feu", "lys de flamme", "feu", "renaissance"];
+      const feedback = document.querySelector("#secretFeedback");
+      if (accepted.includes(code)) {
+        feedback.textContent = "La piste secrète s'ouvre.";
+        feedback.className = "feedback ok";
+        document.querySelector("#secretMessage").hidden = false;
+      } else {
+        feedback.textContent = "Ce mot ne semble pas ouvrir la piste. Réessayez.";
+        feedback.className = "feedback bad";
+        document.querySelector("#secretMessage").hidden = true;
+      }
+    });
+    document.querySelector("#puzzleForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const correct = pairs.every((item, index) => state.matches[index] === item.clue);
+      const result = document.querySelector("#puzzleResult");
+      result.textContent = correct ? "Bravo ! Toutes les flammes ont retrouvé leur indice. Le lys peut renaître. 🔥" : "Pas encore : certains indices ne correspondent pas. Tu peux modifier tes choix et réessayer.";
+      result.className = `result ${correct ? "ok" : "bad"}`;
+    });
+    document.querySelector("#clearPuzzle").addEventListener("click", () => {
+      state.matches = {};
+      saveState();
+      renderPuzzle();
+      document.querySelector("#puzzleResult").textContent = "";
+    });
+    document.querySelector("#editToggle").addEventListener("click", event => {
+      const active = document.body.classList.toggle("editing");
+      event.currentTarget.textContent = active ? "✎ Fermer le mode édition" : "✎ Mode édition";
+    });
+    document.querySelector("#addFragment").addEventListener("click", () => {
+      const title = window.prompt("Titre du nouveau fragment :");
+      if (!title || !title.trim()) return;
+      const body = window.prompt("Texte du fragment :");
+      if (body === null) return;
+      state.fragments.push({ title: title.trim(), body: body.trim() });
+      saveState();
+      renderFragments();
+    });
+    document.querySelector("#exportData").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "carnet-de-lily.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+    document.querySelector("#importFile").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const imported = JSON.parse(await file.text());
+        if (!Array.isArray(imported.fragments) || !imported.fragments.every(item => typeof item.title === "string" && typeof item.body === "string")) {
+          throw new Error("Le fichier ne contient pas une liste de fragments valide.");
+        }
+        state = { fragments: imported.fragments, opened: [], matches: {} };
+        saveState();
+        renderFragments();
+        window.alert("Carnet importé.");
+      } catch (error) {
+        window.alert(`Import impossible : ${error.message}`);
+      }
+      event.target.value = "";
+    });
+    document.querySelector("#resetData").addEventListener("click", () => {
+      if (!window.confirm("Effacer tes modifications et ta progression enregistrées sur cet appareil ?")) return;
+      localStorage.removeItem(storageKey);
+      state = { fragments: defaults, opened: [], matches: {} };
+      renderFragments();
+      renderPuzzle();
+    });
+    renderFragments();
+    renderPuzzle();
+  </script>
+</body>
+</html>

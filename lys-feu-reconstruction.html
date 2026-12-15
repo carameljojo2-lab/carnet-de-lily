@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160c22">
+  <title>Flammes &amp; résilience — Le Carnet de Lily</title>
+  <style>
+    :root{--night:#160c22;--mid:#241238;--deep:#2c1742;--lav:#f7f1fd;--card:#fdfaff;--border:#dcc5f2;--ink:#20102f;--muted:#4e3269;--violet:#6a3a9c;--ember:#c85a32;--gold:#e5a443;--green:#377865}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 8%,#a272d947,transparent 44%),linear-gradient(160deg,var(--night),var(--mid) 55%,var(--deep))}
+    .shell{max-width:860px;margin:auto;padding:86px 16px 50px}.topbar{position:fixed;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px}.topbar a{padding:9px 14px;border:1px solid #d2b9f066;border-radius:999px;background:#2c1742e8;color:#f8f2ff;text-decoration:none;font-weight:700}
+    .card{padding:24px;border:1px solid var(--border);border-radius:22px;background:var(--card);box-shadow:0 22px 55px -16px #08030fc2}.eyebrow{color:var(--ember);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}h1{margin:6px 0;color:var(--deep);font-size:clamp(27px,5vw,38px)}.muted{color:var(--muted)}
+    .game{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin-top:20px}.panel{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--lav)}h2{margin:0 0 10px;color:var(--deep);font-size:18px}.clues,.answers{display:grid;gap:10px}.clue{padding:11px;border:1px solid var(--border);border-radius:10px;background:#fff}.clue strong{display:block;color:var(--violet)}.slot{padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff}.slot label{display:block;margin-bottom:6px;font-weight:800;color:var(--deep)}select{width:100%;padding:9px;border:1px solid #c4a3e8;border-radius:8px;background:#fff;color:var(--ink);font:14px system-ui,sans-serif}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.button{padding:10px 15px;border:1px solid #ffd496a6;border-radius:10px;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1b0d14;font-weight:800;cursor:pointer}.button.secondary{border-color:var(--border);background:#fff;color:var(--deep)}.result{min-height:26px;margin-top:12px;font-weight:800}.success{color:var(--green)}.error{color:#9e2a2b}.footer{margin-top:16px;color:#dfc9f5;text-align:center;font-size:12px}
+    @media(max-width:700px){.game{grid-template-columns:1fr}.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Navigation"><a href="chambre.html">← Chambre de Lily</a><a href="video.html">Espace vidéo →</a></nav>
+  <main class="shell">
+    <section class="card">
+      <div class="eyebrow">🕯️ Liste de feu &amp; résilience</div>
+      <h1>Reconstruire les liens</h1>
+      <p class="muted">Chaque symbole porte une trace. Reliez chaque flamme à l'indice qui lui correspond, puis vérifiez vos réponses.</p>
+      <div class="game">
+        <section class="panel"><h2>Les indices</h2><div class="clues">
+          <div class="clue"><strong>Indice A</strong>Une petite lumière qui continue de vivre sous la cendre.</div>
+          <div class="clue"><strong>Indice B</strong>Ce qui ancre et nourrit la fleur, même loin des regards.</div>
+          <div class="clue"><strong>Indice C</strong>La trace de ce qui a brûlé, mais aussi le sol d'un nouveau départ.</div>
+          <div class="clue"><strong>Indice D</strong>Une fleur qui devient le symbole d'une renaissance.</div>
+        </div></section>
+        <form class="panel" id="game"><h2>Les flammes</h2><div class="answers">
+          <div class="slot"><label for="braise">La braise</label><select id="braise" required><option value="">Choisir un indice…</option><option value="A">Indice A</option><option value="B">Indice B</option><option value="C">Indice C</option><option value="D">Indice D</option></select></div>
+          <div class="slot"><label for="racine">La racine</label><select id="racine" required><option value="">Choisir un indice…</option><option value="A">Indice A</option><option value="B">Indice B</option><option value="C">Indice C</option><option value="D">Indice D</option></select></div>
+          <div class="slot"><label for="cendre">La cendre</label><select id="cendre" required><option value="">Choisir un indice…</option><option value="A">Indice A</option><option value="B">Indice B</option><option value="C">Indice C</option><option value="D">Indice D</option></select></div>
+          <div class="slot"><label for="lys">Le lys</label><select id="lys" required><option value="">Choisir un indice…</option><option value="A">Indice A</option><option value="B">Indice B</option><option value="C">Indice C</option><option value="D">Indice D</option></select></div>
+        </div>
+        <div class="actions"><button class="button" type="submit">Vérifier mes réponses</button><button class="button secondary" id="clear" type="button">Recommencer</button></div><div class="result" id="result" aria-live="polite"></div>
+        </form>
+      </div>
+      <p class="muted">Solution : braise → A · racine → B · cendre → C · lys → D.</p>
+    </section>
+    <footer class="footer">Le Carnet de Lily · Jeu symbolique de résilience</footer>
+  </main>
+  <script>
+    const answers = { braise: "A", racine: "B", cendre: "C", lys: "D" };
+    const form = document.querySelector("#game");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const correct = Object.entries(answers).every(([id, value]) => document.querySelector(`#${id}`).value === value);
+      const result = document.querySelector("#result");
+      result.textContent = correct ? "Bravo ! Toutes les flammes ont retrouvé leur indice. Le lys peut renaître. 🔥" : "Pas encore : certains indices ne correspondent pas. Modifiez vos choix et réessayez.";
+      result.className = `result ${correct ? "success" : "error"}`;
+    });
+    document.querySelector("#clear").addEventListener("click", () => {
+      form.reset();
+      document.querySelector("#result").textContent = "";
+    });
+  </script>
+</body>
+</html>
