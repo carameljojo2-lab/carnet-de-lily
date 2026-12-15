@@ -7,28 +7,35 @@
   <link rel="icon" href="data:,">
   <title>Le Carnet de Lily — Flamme</title>
   <style>
-    :root{color-scheme:light;--night:#160c22;--night2:#241238;--cover:#e6d6f7;--binding:#cbb2ea;--ink:#2c1742;--soft:#6a4c87;--ember:#d94b2b;--gold:#e5a443}
+    :root{color-scheme:dark;--black:#09080d;--panel:#14111b;--panel2:#1d1727;--lilac:#d9b8ff;--lilac-bright:#c58cff;--lilac-soft:#a889c5;--ink:#fbf6ff;--ember:#ff744d;--gold:#ffd978}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 14px;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(circle at 20% 15%,#d8bfe83b,transparent 45%),radial-gradient(circle at 80% 85%,#ba94d433,transparent 45%),linear-gradient(155deg,var(--night2),var(--night))}
-    .book{width:min(100%,560px);min-height:620px;display:grid;place-items:center;padding:28px 24px 28px 42px;border:1px solid #b796df;border-radius:10px 20px 20px 10px;background:linear-gradient(135deg,var(--binding) 0 28px,var(--cover) 28px);box-shadow:0 26px 60px #000a,inset 28px 0 18px -14px #2c174238}
-    .page{width:100%;padding:32px 22px;text-align:center;border:1px solid #d7c0ef;border-radius:8px;background:#f9f3fe;box-shadow:inset 0 0 0 4px #f9f3fe,inset 0 0 0 5px #e3d0f5}
-    .eyebrow{margin-bottom:12px;color:var(--soft);font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-    h1{margin:0 0 20px;font-size:clamp(36px,8vw,52px);line-height:1.04;font-style:italic}
-    .flower-art{display:block;width:min(180px,55%);height:auto;margin:0 auto 12px}
-    .section-title{margin:0 0 8px;font:700 12px system-ui,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
-    .site-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:390px;margin:0 auto 20px}
-    .site-nav a{padding:10px 8px;border:1px solid #d3b4eb;border-radius:12px;background:white;color:var(--ink);font:700 13px system-ui,sans-serif;text-decoration:none}
-    .site-nav a:hover,.site-nav a[aria-current=page]{border-color:var(--ember);background:#fff8ee}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px 16px;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(ellipse at 12% 18%,#653d8038,transparent 32%),radial-gradient(ellipse at 85% 82%,#8753a02b,transparent 34%),var(--black);overflow-x:hidden}
+    .book{position:relative;width:min(100%,720px);padding:12px;border:1px solid #d9b8ff70;border-radius:28px;background:linear-gradient(145deg,#2c1e39,#15111b 38%,#21162b);box-shadow:0 28px 90px #000b,0 0 55px #a96deb1c}
+    .page{position:relative;min-height:620px;padding:38px clamp(20px,6vw,54px);overflow:hidden;text-align:center;border:1px solid #d9b8ff36;border-radius:20px;background:radial-gradient(ellipse at 50% 20%,#492b5c55,transparent 46%),linear-gradient(160deg,#17131d,#0e0c12 68%);isolation:isolate}
+    .page::before,.page::after{position:absolute;z-index:-1;color:#c58cff;font:900 15px/1 system-ui,sans-serif;letter-spacing:.16em;opacity:.72;pointer-events:none}
+    .page::before{content:"ฅ^•ﻌ•^ฅ  ✦  MIAOU";top:24px;left:-9px;padding:10px 16px;border:1px solid #d9b8ff85;border-radius:5px 18px 5px 18px;background:#291c36;transform:rotate(-8deg)}
+    .page::after{content:"MEOW!  ♡  ૮ ˶ᵔ ᵕ ᵔ˶ ა";right:-12px;bottom:115px;padding:10px 16px;border:1px solid #ffb8e566;border-radius:18px 5px 18px 5px;color:#ffb8e5;background:#261824;transform:rotate(7deg)}
+    .eyebrow{margin:18px 0 10px;color:var(--lilac);font:800 11px/1.5 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+    h1{margin:0 0 8px;color:#fff4ff;font-size:clamp(40px,9vw,68px);line-height:.98;font-style:italic;text-shadow:3px 3px 0 #8e58b7,0 0 28px #d9b8ff55}
+    .subtitle{margin:0 0 8px;color:var(--lilac);font:700 14px system-ui,sans-serif;letter-spacing:.04em}
+    .flower-art{display:block;width:min(178px,48%);height:auto;margin:0 auto 6px;filter:drop-shadow(0 0 20px #dc9eff5c)}
+    .cat-sticker{position:absolute;top:118px;right:clamp(10px,6vw,46px);display:grid;width:64px;height:64px;place-items:center;border:1px solid #ffe6a899;border-radius:50%;background:#2a2030;font:34px system-ui,sans-serif;transform:rotate(9deg);box-shadow:0 0 25px #ffd97830}
+    .section-title{margin:16px 0 9px;color:var(--lilac-soft);font:800 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em}
+    .site-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:470px;margin:0 auto 20px}
+    .site-nav a{padding:11px 8px;border:1px solid #d9b8ff65;border-radius:12px;background:#1a1520;color:#f5eaff;font:750 13px system-ui,sans-serif;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+    .site-nav a:hover,.site-nav a[aria-current=page]{transform:translateY(-2px);border-color:var(--lilac-bright);background:#342441;box-shadow:0 0 18px #c58cff24}
     .site-nav a:last-child{grid-column:1/-1}
-    blockquote{max-width:420px;margin:0 auto 26px;font-size:17px;font-style:italic;line-height:1.6}
-    cite{display:block;margin-top:8px;color:var(--soft);font-size:12px}
-    .entry{max-width:400px;margin:auto;padding:20px 14px;border:1px solid #d7c0ef;border-radius:16px;background:#f4ebfc}
-    .enter-link{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1px solid #d3b4eb;border-radius:999px;background:white;color:var(--ink);font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px #2c174214;transition:transform .18s ease,box-shadow .2s ease}
-    .enter-link:hover{transform:translateY(-2px);box-shadow:0 6px 18px #c85a3233}
-    .flame{font-size:24px}
-    .note{margin:12px 0 0;color:var(--soft);font:12px system-ui,sans-serif}
-    .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 62%,#ffc67dd9,#c85a3266 47%,#f0b25429 76%);transition:opacity 1s}
-    body.lit .glow{opacity:1}
+    blockquote{max-width:470px;margin:0 auto 20px;color:#f1e8f7;font-size:16px;font-style:italic;line-height:1.6}
+    cite{display:block;margin-top:7px;color:var(--lilac-soft);font-size:12px}
+    .entry{max-width:430px;margin:auto;padding:16px 14px;border:1px solid #d9b8ff47;border-radius:16px;background:#1b1522}
+    .enter-link{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:1px solid #efcfff;border-radius:999px;background:linear-gradient(135deg,#d9b8ff,#b67be9);color:#1a1021;font:800 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 5px 20px #c58cff35;transition:transform .18s,box-shadow .18s}
+    .enter-link:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 8px 26px #c58cff60}
+    .flame{font-size:22px}
+    .note{margin:10px 0 0;color:#b9a7c8;font:12px system-ui,sans-serif}
+    .doodle{position:absolute;z-index:-1;color:#d9b8ff;font:700 14px system-ui,sans-serif;opacity:.7;pointer-events:none}
+    .doodle-left{left:18px;top:42%;transform:rotate(-13deg)}
+    .doodle-right{right:18px;top:53%;color:#ffb8e5;transform:rotate(12deg)}
+    @media(max-width:520px){body{padding:14px 10px}.book{padding:8px;border-radius:22px}.page{min-height:0;padding:32px 16px 24px}.page::before{top:12px;font-size:11px}.page::after{right:-15px;bottom:108px;font-size:11px}.eyebrow{margin-top:24px}.cat-sticker{top:102px;right:14px;width:50px;height:50px;font-size:27px}.site-nav{gap:7px}.site-nav a{padding:10px 5px;font-size:12px}.doodle-left{left:7px}.doodle-right{right:7px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -36,24 +43,28 @@
   <div class="glow" aria-hidden="true"></div>
   <main class="book" aria-label="Couverture du carnet de Lily">
     <section class="page" id="annexe">
-      <div class="eyebrow">Annexe · Présentation du carnet</div>
-      <h1>Le Carnet de<br>Lily</h1>
+      <span class="doodle doodle-left" aria-hidden="true">✦ purr ✦</span>
+      <span class="doodle doodle-right" aria-hidden="true">♡ meow ♡</span>
+      <div class="eyebrow">✦ Annexe · un petit monde à explorer ✦</div>
+      <h1>Le Carnet<br>de Lily</h1>
+      <p class="subtitle">un journal, des flammes &amp; plein de douceur</p>
+      <span class="cat-sticker" aria-hidden="true">🐈‍⬛</span>
       <img class="flower-art" src="assets/lys-de-feu.svg" alt="Illustration originale d'un lys violet qui s'épanouit dans les flammes">
-      <p class="section-title">Parcourir le carnet</p>
+      <p class="section-title">✧ choisis ta prochaine aventure ✧</p>
       <nav class="site-nav" aria-label="Sections du Carnet de Lily">
-        <a href="#annexe" aria-current="page">1 · Annexe</a>
-        <a href="chambre.html">2 · Chambre</a>
-        <a href="video.html">3 · Vidéo</a>
-        <a href="lys-feu-reconstruction.html">4 · Lys de flamme</a>
-        <a href="mur-resilience.html">5 · Mur de résilience</a>
+        <a href="#annexe" aria-current="page">🐾 1 · Annexe</a>
+        <a href="chambre.html">🐈 2 · Chambre</a>
+        <a href="video.html">🎬 3 · Vidéo</a>
+        <a href="lys-feu-reconstruction.html">🔥 4 · Lys de flamme</a>
+        <a href="mur-resilience.html">🌸 5 · Mur de résilience</a>
       </nav>
       <blockquote>
         « On m'a donné un prénom de fleur fragile, mais c'est sous la cendre que j'apprends à éclore. »
-        <cite>— Fragment du Var</cite>
+        <cite>— Fragment du Var · ✿</cite>
       </blockquote>
       <div class="entry">
-        <a class="enter-link" href="chambre.html"><span class="flame" aria-hidden="true">🔥</span><span>Entrer dans la chambre de Lily</span></a>
-        <p class="note">Une étincelle suffit pour ouvrir la chambre de Lily.</p>
+        <a class="enter-link" href="chambre.html"><span class="flame" aria-hidden="true">✨</span><span>Entrer dans la chambre de Lily</span><span aria-hidden="true">🐾</span></a>
+        <p class="note">Fais comme chez toi, petit chat. Une étincelle suffit ✨</p>
       </div>
     </section>
   </main>
