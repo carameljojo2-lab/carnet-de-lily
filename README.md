@@ -13,4 +13,4 @@ Le site est statique : aucune installation n'est nécessaire. Ouvrez `index.html
 
 ## Publication
 
-Le workflow GitHub Actions de ce dépôt publie automatiquement le site sur GitHub Pages à chaque mise à jour de la branche `main`.
+Le workflow GitHub Actions est prêt à publier le site sur GitHub Pages à chaque mise à jour de la branche `main`. Pour la première publication, activez GitHub Pages dans **Settings → Pages** en choisissant **GitHub Actions** comme source. Si GitHub demande une approbation du workflow, autorisez son exécution dans l'onglet **Actions**.
